@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siapa Berani Jadi Juara PAI - Usia Baligh (Kelas 4 SD)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (ramah anak & bulat) & Plus Jakarta Sans (jelas dibaca) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon edukatif -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Pengaturan Font Utama */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top center, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+            color: #ffffff;
+            user-select: none; /* Mencegah blok teks tidak sengaja saat disentuh di PID */
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Pola Latar Belakang Geometris Islami Halus */
+        .islamic-pattern {
+            background-image: radial-gradient(rgba(251, 191, 36, 0.08) 2px, transparent 2px),
+                              radial-gradient(rgba(45, 212, 191, 0.06) 2px, #0f172a 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Animasi Kustom untuk Transisi Soal & Elemen */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulseGold {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px 6px rgba(251, 191, 36, 0.25);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            80% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-slide-in {
+            animation: slideInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-pulse-gold {
+            animation: pulseGold 2.2s infinite;
+        }
+
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Gaya Tombol Pilihan Jawaban ala Millionaire Ramah Anak */
+        .option-btn {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+            border: 3px solid #38bdf8;
+            box-shadow: 0 6px 0 #0284c7, 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            border-color: #fbbf24;
+            box-shadow: 0 9px 0 #d97706, 0 14px 25px rgba(251, 191, 36, 0.25);
+            background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #d97706;
+        }
+
+        /* Status Jawaban Benar */
+        .option-correct {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            border-color: #a7f3d0 !important;
+            box-shadow: 0 6px 0 #047857, 0 0 25px rgba(16, 185, 129, 0.6) !important;
+            color: #ffffff !important;
+        }
+
+        /* Status Jawaban Salah */
+        .option-wrong {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+            border-color: #fecaca !important;
+            box-shadow: 0 6px 0 #991b1b, 0 0 25px rgba(239, 68, 68, 0.5) !important;
+            color: #ffffff !important;
+        }
+
+        /* Status Jawaban Dihilangkan (50:50) */
+        .option-eliminated {
+            opacity: 0.22;
+            pointer-events: none;
+            transform: scale(0.97);
+            border-color: #475569;
+            box-shadow: none;
+        }
+
+        /* Tombol 3D Ramah PID */
+        .btn-3d-gold {
+            background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+            border: 3px solid #fef3c7;
+            box-shadow: 0 6px 0 #b45309, 0 12px 20px rgba(0, 0, 0, 0.35);
+            color: #451a03;
+            transition: all 0.15s ease;
+        }
+        .btn-3d-gold:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+        .btn-3d-gold:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b45309;
+        }
+
+        .btn-3d-teal {
+            background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%);
+            border: 3px solid #ccfbf1;
+            box-shadow: 0 6px 0 #115e59, 0 12px 20px rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+            transition: all 0.15s ease;
+        }
+        .btn-3d-teal:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+        .btn-3d-teal:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #115e59;
+        }
+
+        /* Scrollbar halus untuk tangga skor di layar kecil */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="islamic-pattern min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / BAR NAVIGASI ATAS (Selalu Tampil untuk Kontrol Guru & Siswa) -->
+    <header class="w-full bg-slate-900/90 backdrop-blur-md border-b-2 border-amber-400/30 px-4 py-3 md:px-8 flex items-center justify-between sticky top-0 z-40 shadow-lg">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 shadow-md border-2 border-amber-200">
+                <i class="fa-solid fa-mosque text-xl md:text-2xl"></i>
+            </div>
+            <div>
+                <span class="text-xs md:text-sm font-bold uppercase tracking-wider text-teal-300 block">PAI Kelas 4 SD • Kurikulum Merdeka</span>
+                <h1 class="text-base md:text-xl font-bold text-white leading-tight">Menyambut Usia Baligh</h1>
+            </div>
+        </div>
+
+        <!-- Kontrol Cepat Guru (Suara & Reset) -->
+        <div class="flex items-center gap-2 md:gap-3">
+            <button id="btn-toggle-sound" onclick="toggleSound()" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 text-amber-300 flex items-center gap-2 transition active:scale-95" title="Nyalakan / Matikan Suara">
+                <i id="sound-icon" class="fa-solid fa-volume-high text-lg md:text-xl"></i>
+                <span id="sound-label" class="hidden sm:inline text-sm font-bold">Suara Aktif</span>
+            </button>
+
+            <button id="btn-home-top" onclick="confirmResetToHome()" class="hidden p-3 rounded-xl bg-slate-800 hover:bg-rose-900/60 border-2 border-slate-600 hover:border-rose-400 text-slate-200 hover:text-rose-200 flex items-center gap-2 transition active:scale-95" title="Kembali ke Halaman Awal">
+                <i class="fa-solid fa-house text-lg md:text-xl"></i>
+                <span class="hidden sm:inline text-sm font-bold">Beranda</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTAINER UTAMA APLIKASI -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-5 md:p-6 w-full max-w-7xl mx-auto">
+
+        <!-- =========================================================
+             1. HALAMAN MULAI (WELCOME SCREEN)
+        ========================================================== -->
+        <section id="screen-start" class="w-full max-w-4xl bg-slate-900/90 backdrop-blur-md border-4 border-amber-400/60 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl text-center animate-slide-in">
+            <!-- Lencana Atas -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/20 border border-teal-400 text-teal-200 font-bold text-sm md:text-base mb-4">
+                <i class="fa-solid fa-star text-amber-400"></i>
+                <span>Kuis Interaktif Papan Digital (PID)</span>
+                <i class="fa-solid fa-star text-amber-400"></i>
+            </div>
+
+            <!-- Judul Utama -->
+            <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-300 drop-shadow-sm mb-3 leading-tight">
+                SIAPA BERANI JADI JUARA PAI?
+            </h2>
+            <p class="text-lg sm:text-xl md:text-2xl text-sky-200 font-semibold mb-6">
+                Topik: <span class="text-white underline decoration-teal-400 decoration-4 underline-offset-4">Usia Baligh Menurut Ilmu Fiqih & Biologi</span>
+            </p>
+
+            <!-- Kartu Ringkasan Aturan Main (Ramah Anak & Jelas) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left mb-8">
+                <div class="bg-slate-800/90 border-2 border-sky-400/50 rounded-2xl p-4 flex items-start gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-amber-300">10 Soal Bertingkat</h3>
+                        <p class="text-sm text-slate-200 leading-relaxed">Mulai dari soal mudah hingga tantangan cerdas meraih <strong>1.000 Poin</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/90 border-2 border-teal-400/50 rounded-2xl p-4 flex items-start gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-amber-300">Waktu 30 Detik</h3>
+                        <p class="text-sm text-slate-200 leading-relaxed">Setiap pertanyaan punya waktu 30 detik. Ayo berpikir tenang dan teliti!</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/90 border-2 border-purple-400/50 rounded-2xl p-4 flex items-start gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-solid fa-life-ring"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-amber-300">3 Bantuan Spesial</h3>
+                        <p class="text-sm text-slate-200 leading-relaxed">Gunakan <strong>50:50</strong>, <strong>Lewati Soal</strong>, atau <strong>Petunjuk</strong> saat ragu.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Mulai Besar untuk Layar Sentuh -->
+            <button onclick="startGame()" class="btn-3d-gold animate-pulse-gold px-10 py-5 rounded-2xl text-2xl sm:text-3xl font-extrabold tracking-wide inline-flex items-center gap-4 cursor-pointer">
+                <i class="fa-solid fa-play"></i>
+                <span>MULAI MAIN</span>
+            </button>
+        </section>
+
+        <!-- =========================================================
+             2. HALAMAN PERMAINAN UTAMA (GAMEPLAY SCREEN)
+        ========================================================== -->
+        <section id="screen-game" class="hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            
+            <!-- KOLOM KIRI (8 Kolom): Panel Bantuan, Timer, Soal, dan Pilihan A B C D -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                
+                <!-- Bar Atas Permainan: Skor Saat Ini, Timer 30 Detik, & 3 Tombol Bantuan -->
+                <div class="bg-slate-900/90 border-2 border-slate-700 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+                    
+                    <!-- Skor & Nomor Soal -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-500/20 border-2 border-amber-400 rounded-xl px-4 py-2 text-center">
+                            <span class="text-xs text-amber-200 font-bold uppercase block">Skor Kamu</span>
+                            <span id="current-score" class="text-xl sm:text-2xl font-extrabold text-amber-400">0</span>
+                        </div>
+                        <div class="hidden sm:block bg-sky-500/20 border-2 border-sky-400 rounded-xl px-4 py-2 text-center">
+                            <span class="text-xs text-sky-200 font-bold uppercase block">Tingkat</span>
+                            <span id="question-badge" class="text-lg font-extrabold text-white">Soal 1 / 10</span>
+                        </div>
+                    </div>
+
+                    <!-- Timer 30 Detik Visual -->
+                    <div class="flex items-center gap-3 bg-slate-800 px-4 py-2 rounded-2xl border-2 border-teal-400/60" id="timer-box">
+                        <i class="fa-solid fa-clock text-teal-300 text-2xl" id="timer-icon"></i>
+                        <div class="w-24 sm:w-32">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-slate-300">Sisa Waktu</span>
+                                <span id="timer-text" class="text-teal-300 text-base font-extrabold">30 dtk</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
+                                <div id="timer-bar" class="h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all duration-1000 linear" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Tombol Bantuan (Lifelines) -->
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                        <!-- Bantuan 1: 50:50 -->
+                        <button id="lifeline-5050" onclick="useLifeline5050()" class="flex-1 sm:flex-initial px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700 border-2 border-indigo-300 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-md transition active:scale-95 cursor-pointer disabled:cursor-not-allowed" title="Hapus 2 jawaban salah">
+                            <i class="fa-solid fa-scissors"></i>
+                            <span>50:50</span>
+                        </button>
+
+                        <!-- Bantuan 2: Lewati Soal -->
+                        <button id="lifeline-skip" onclick="useLifelineSkip()" class="flex-1 sm:flex-initial px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700 border-2 border-amber-300 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-md transition active:scale-95 cursor-pointer disabled:cursor-not-allowed" title="Lewati soal ini tanpa salah">
+                            <i class="fa-solid fa-forward-step"></i>
+                            <span>Lewati</span>
+                        </button>
+
+                        <!-- Bantuan 3: Petunjuk -->
+                        <button id="lifeline-hint" onclick="useLifelineHint()" class="flex-1 sm:flex-initial px-3 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700 border-2 border-teal-300 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-md transition active:scale-95 cursor-pointer disabled:cursor-not-allowed" title="Tampilkan petunjuk soal">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>Petunjuk</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kotak Petunjuk (Muncul jika tombol Petunjuk diklik) -->
+                <div id="hint-box" class="hidden bg-gradient-to-r from-teal-900/95 to-emerald-900/95 border-2 border-teal-300 rounded-2xl p-4 flex items-start gap-3 shadow-lg animate-pop">
+                    <div class="w-10 h-10 rounded-full bg-teal-400 text-slate-950 flex items-center justify-center shrink-0 text-xl font-bold">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-200 block">Petunjuk Sahabat PAI:</span>
+                        <p id="hint-text" class="text-base sm:text-lg text-white font-medium mt-0.5"></p>
+                    </div>
+                </div>
+
+                <!-- KARTU PERTANYAAN UTAMA -->
+                <div id="question-container" class="bg-gradient-to-b from-slate-800/95 to-slate-900/95 border-4 border-amber-400/80 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                    <!-- Tag Kategori & Poin Soal -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span id="question-category" class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-purple-500/30 border border-purple-300 text-purple-200">
+                            <i class="fa-solid fa-book-open mr-1"></i> Ilmu Fiqih • Level Mudah
+                        </span>
+                        <span id="question-points-tag" class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-amber-400/20 border border-amber-400 text-amber-300">
+                            Hadiah: +100 Poin
+                        </span>
+                    </div>
+
+                    <!-- Teks Pertanyaan -->
+                    <h2 id="question-text" class="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-snug">
+                        Memuat pertanyaan...
+                    </h2>
+                </div>
+
+                <!-- EMPAT PILIHAN JAWABAN (A, B, C, D) -->
+                <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-1">
+                    <!-- Tombol A -->
+                    <button id="opt-0" onclick="selectAnswer(0)" class="option-btn rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 cursor-pointer">
+                        <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-400 text-slate-950 font-display font-extrabold text-xl sm:text-2xl flex items-center justify-center shrink-0 shadow">A</span>
+                        <span id="opt-text-0" class="text-base sm:text-lg md:text-xl font-bold text-white leading-snug">Pilihan A</span>
+                    </button>
+
+                    <!-- Tombol B -->
+                    <button id="opt-1" onclick="selectAnswer(1)" class="option-btn rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 cursor-pointer">
+                        <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-400 text-slate-950 font-display font-extrabold text-xl sm:text-2xl flex items-center justify-center shrink-0 shadow">B</span>
+                        <span id="opt-text-1" class="text-base sm:text-lg md:text-xl font-bold text-white leading-snug">Pilihan B</span>
+                    </button>
+
+                    <!-- Tombol C -->
+                    <button id="opt-2" onclick="selectAnswer(2)" class="option-btn rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 cursor-pointer">
+                        <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-400 text-slate-950 font-display font-extrabold text-xl sm:text-2xl flex items-center justify-center shrink-0 shadow">C</span>
+                        <span id="opt-text-2" class="text-base sm:text-lg md:text-xl font-bold text-white leading-snug">Pilihan C</span>
+                    </button>
+
+                    <!-- Tombol D -->
+                    <button id="opt-3" onclick="selectAnswer(3)" class="option-btn rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 cursor-pointer">
+                        <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-400 text-slate-950 font-display font-extrabold text-xl sm:text-2xl flex items-center justify-center shrink-0 shadow">D</span>
+                        <span id="opt-text-3" class="text-base sm:text-lg md:text-xl font-bold text-white leading-snug">Pilihan D</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- KOLOM KANAN (4 Kolom): Tangga Level & Poin ala Who Wants to Be a Millionaire -->
+            <aside class="lg:col-span-4 bg-slate-900/90 border-2 border-amber-400/50 rounded-3xl p-4 sm:p-5 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-3">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-amber-300 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>Tangga Poin Juara</span>
+                    </h3>
+                    <span class="text-xs font-bold text-slate-400">10 Tingkat</span>
+                </div>
+
+                <!-- Daftar Tangga Poin (Dirender oleh JS dari level 10 ke 1) -->
+                <ul id="ladder-list" class="flex flex-col gap-1.5">
+                    <!-- Item tangga diisi otomatis -->
+                </ul>
+            </aside>
+
+        </section>
+
+        <!-- =========================================================
+             3. MODAL UMPAN BALIK EDUKATIF (SETELAH SISWA MENJAWAB)
+        ========================================================== -->
+        <div id="feedback-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div id="feedback-card" class="w-full max-w-2xl bg-slate-900 border-4 border-emerald-400 rounded-3xl p-6 sm:p-8 shadow-2xl animate-pop text-center">
+                
+                <!-- Ikon Status Besar -->
+                <div id="feedback-icon-wrap" class="w-20 h-20 rounded-full bg-emerald-500/20 border-4 border-emerald-400 text-emerald-300 flex items-center justify-center mx-auto mb-4 text-4xl shadow-lg">
+                    <i id="feedback-icon" class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <!-- Judul Umpan Balik -->
+                <h3 id="feedback-title" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mb-2">
+                    Masya Allah, Jawabanmu Benar!
+                </h3>
+
+                <!-- Info Jawaban Benar -->
+                <div id="feedback-correct-answer-box" class="inline-block bg-slate-800 border border-slate-600 rounded-xl px-4 py-2 mb-4 text-sm sm:text-base font-bold text-amber-300">
+                    Jawaban Tepat: A. ...
+                </div>
+
+                <!-- Penjelasan Edukatif Fiqih / Biologi -->
+                <div class="bg-slate-800/90 border-2 border-sky-400/40 rounded-2xl p-4 sm:p-5 text-left mb-6">
+                    <div class="flex items-center gap-2 text-sky-300 font-extrabold text-sm uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Tahukah Kamu? (Penjelasan Materi)</span>
+                    </div>
+                    <p id="feedback-explanation" class="text-base sm:text-lg text-slate-100 leading-relaxed">
+                        Penjelasan materi di sini...
+                    </p>
+                </div>
+
+                <!-- Tombol Lanjut ke Soal Berikutnya -->
+                <button onclick="nextQuestion()" id="btn-next-question" class="btn-3d-teal w-full sm:w-auto px-8 py-4 rounded-2xl text-xl sm:text-2xl font-extrabold inline-flex items-center justify-center gap-3 cursor-pointer">
+                    <span id="btn-next-text">LANJUT SOAL BERIKUTNYA</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             4. MODAL KONFIRMASI KEMBALI KE BERANDA (PENGGANTI CONFIRM())
+        ========================================================== -->
+        <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="w-full max-w-md bg-slate-900 border-4 border-amber-400 rounded-3xl p-6 text-center shadow-2xl animate-pop">
+                <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-3 text-3xl">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-white mb-2">Ulangi dari Awal?</h3>
+                <p class="text-slate-300 mb-6">Permainan yang sedang berlangsung akan dihentikan dan skor kembali ke 0.</p>
+                <div class="flex gap-3 justify-center">
+                    <button onclick="closeConfirmModal()" class="px-5 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold cursor-pointer">
+                        Batal
+                    </button>
+                    <button onclick="resetToHome()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer">
+                        Ya, Ke Beranda
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             5. HALAMAN HASIL AKHIR (RESULT SCREEN)
+        ========================================================== -->
+        <section id="screen-result" class="hidden w-full max-w-4xl bg-slate-900/95 border-4 border-amber-400 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl text-center animate-slide-in">
+            
+            <!-- Bintang Penghargaan -->
+            <div id="result-stars" class="flex justify-center gap-3 text-4xl sm:text-5xl text-amber-400 mb-3 drop-shadow">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+            <!-- Predikat Juara -->
+            <span id="result-badge" class="inline-block px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300 text-amber-300 font-extrabold text-sm sm:text-base mb-2">
+                PREDIKAT: SANGAT MEMUASKAN
+            </span>
+
+            <h2 id="result-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-2">
+                Alhamdulillah, Permainan Selesai!
+            </h2>
+            <p id="result-message" class="text-base sm:text-lg text-sky-200 mb-6 max-w-2xl mx-auto">
+                Hebat! Kamu sudah belajar memahami tanda-tanda usia baligh menurut ilmu fiqih dan biologi dengan penuh semangat.
+            </p>
+
+            <!-- Ringkasan Statistik Skor -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-2xl mx-auto mb-7">
+                <div class="bg-slate-800 border-2 border-amber-400/70 rounded-2xl p-4">
+                    <span class="text-xs sm:text-sm text-amber-200 font-bold block">Total Skor</span>
+                    <span id="final-score" class="text-2xl sm:text-4xl font-extrabold text-amber-400">0</span>
+                </div>
+                <div class="bg-slate-800 border-2 border-emerald-400/70 rounded-2xl p-4">
+                    <span class="text-xs sm:text-sm text-emerald-200 font-bold block">Benar</span>
+                    <span id="final-correct" class="text-2xl sm:text-4xl font-extrabold text-emerald-400">0</span>
+                </div>
+                <div class="bg-slate-800 border-2 border-rose-400/70 rounded-2xl p-4">
+                    <span class="text-xs sm:text-sm text-rose-200 font-bold block">Salah / Habis Waktu</span>
+                    <span id="final-wrong" class="text-2xl sm:text-4xl font-extrabold text-rose-400">0</span>
+                </div>
+            </div>
+
+            <!-- Rekap Jawaban Siswa (Bisa digulir jika layar kecil) -->
+            <div class="bg-slate-800/80 border-2 border-slate-700 rounded-2xl p-4 text-left mb-8 max-h-64 overflow-y-auto">
+                <h3 class="font-bold text-amber-300 text-base sm:text-lg mb-3 flex items-center gap-2 sticky top-0 bg-slate-800 py-1">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Rekap Hasil Belajar Kelas 4:</span>
+                </h3>
+                <div id="result-recap-list" class="flex flex-col gap-2.5">
+                    <!-- Item rekap jawaban dimasukkan di sini -->
+                </div>
+            </div>
+
+            <!-- Tombol Ulangi Permainan -->
+            <button onclick="startGame()" class="btn-3d-gold px-8 py-4 rounded-2xl text-xl sm:text-2xl font-extrabold inline-flex items-center gap-3 cursor-pointer">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>ULANGI PERMAINAN</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SEDERHANA -->
+    <footer class="w-full text-center py-3 px-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80">
+        Media Pembelajaran Interaktif PAI Kelas 4 SD • Bab: Menyambut Usia Baligh (Ilmu Fiqih & Ilmu Biologi)
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: BANK SOAL, AUDIO SINTETIS, & LOGIKA PERMAINAN
+    ========================================================== -->
+    <script>
+        /**
+         * BANK 10 PERTANYAAN BERTINGKAT (MUDAH KE SULIT / HOTS)
+         * Materi: PAI Kelas 4 SD - Menyambut Usia Baligh Menurut Ilmu Fiqih dan Biologi
+         */
+        const QUESTIONS_BANK = [
+            // LEVEL 1 - MUDAH (Pengertian Dasar Baligh)
+            {
+                level: 1,
+                points: 100,
+                category: "Ilmu Fiqih • Level 1 (Mudah)",
+                question: "Secara bahasa, kata 'baligh' berasal dari bahasa Arab yang artinya ....",
+                options: [
+                    "Sampai atau cukup usia",
+                    "Anak-anak yang lucu",
+                    "Orang yang sudah tua",
+                    "Belajar membaca Al-Qur'an"
+                ],
+                correctIndex: 0,
+                hint: "Baligh berarti seseorang telah 'sampai' pada tahap kedewasaan tertentu.",
+                explanation: "Secara bahasa, baligh artinya 'sampai'. Menurut istilah fiqih, baligh adalah kedewasaan seseorang yang menandakan ia mulai wajib menjalankan perintah agama dan menjauhi larangan-Nya."
+            },
+            // LEVEL 2 - MUDAH (Tanda Baligh Perempuan dalam Fiqih)
+            {
+                level: 2,
+                points: 200,
+                category: "Ilmu Fiqih • Level 2 (Mudah)",
+                question: "Tanda khusus memasuki usia baligh bagi anak perempuan menurut ilmu fiqih adalah ....",
+                options: [
+                    "Tumbuh jakun di leher",
+                    "Suara berubah menjadi berat",
+                    "Mengalami haid (menstruasi)",
+                    "Rambut menjadi semakin panjang"
+                ],
+                correctIndex: 2,
+                hint: "Peristiwa ini terjadi secara alami setiap bulan pada anak perempuan yang sudah baligh.",
+                explanation: "Menurut ilmu fiqih, tanda baligh khusus bagi anak perempuan adalah keluarnya darah haid (menstruasi) yang biasanya dimulai sejak usia 9 tahun ke atas."
+            },
+            // LEVEL 3 - MUDAH-SEDANG (Tanda Baligh Laki-laki dalam Fiqih)
+            {
+                level: 3,
+                points: 300,
+                category: "Ilmu Fiqih • Level 3 (Mudah)",
+                question: "Tanda khusus bahwa seorang anak laki-laki telah memasuki usia baligh menurut ilmu fiqih adalah ....",
+                options: [
+                    "Suka bermain sepak bola",
+                    "Mengalami mimpi basah (ihtilam)",
+                    "Badannya menjadi sangat kurus",
+                    "Gigi susunya baru tumbuh"
+                ],
+                correctIndex: 1,
+                hint: "Dalam bahasa Arab, tanda ini disebut dengan istilah 'ihtilam'.",
+                explanation: "Tanda khusus usia baligh bagi anak laki-laki dalam ilmu fiqih adalah mengalami mimpi basah (ihtilam), yaitu keluarnya air mani saat tidur."
+            },
+            // LEVEL 4 - SEDANG (Batas Usia Baligh dalam Fiqih)
+            {
+                level: 4,
+                points: 400,
+                category: "Ilmu Fiqih • Level 4 (Sedang)",
+                question: "Jika seorang anak laki-laki atau perempuan belum mengalami mimpi basah maupun haid, maka ia tetap dianggap baligh apabila usianya telah mencapai ....",
+                options: [
+                    "10 tahun Hijriah",
+                    "12 tahun Hijriah",
+                    "15 tahun Hijriah",
+                    "20 tahun Hijriah"
+                ],
+                correctIndex: 2,
+                hint: "Usia ini merupakan batas akhir masa kanak-kanak dalam kalender Islam (Hijriah).",
+                explanation: "Dalam ilmu fiqih, apabila tanda fisik (haid atau mimpi basah) belum muncul, seseorang tetap dihukumi baligh ketika genap berusia 15 tahun menurut kalender Hijriah."
+            },
+            // LEVEL 5 - SEDANG (Tanda Pubertas Laki-laki Menurut Biologi)
+            {
+                level: 5,
+                points: 500,
+                category: "Ilmu Biologi • Level 5 (Sedang)",
+                question: "Menurut ilmu biologi, masa peralihan dari anak-anak menuju dewasa disebut masa pubertas. Perubahan fisik yang tampak pada anak laki-laki adalah ....",
+                options: [
+                    "Pinggul membesar dan suara melengking",
+                    "Tumbuh jakun di leher dan suara menjadi lebih berat",
+                    "Kulit menjadi semakin halus dan lembut",
+                    "Tinggi badannya berhenti bertambah"
+                ],
+                correctIndex: 1,
+                hint: "Perhatikan perubahan di bagian leher dan suara anak laki-laki saat beranjak remaja.",
+                explanation: "Dalam ilmu biologi, hormon testosteron pada laki-laki menyebabkan tumbuhnya jakun di leher, dada menjadi lebih bidang, serta suara terdengar lebih berat/besar."
+            },
+            // LEVEL 6 - SEDANG (Tanda Pubertas Perempuan Menurut Biologi)
+            {
+                level: 6,
+                points: 600,
+                category: "Ilmu Biologi • Level 6 (Sedang)",
+                question: "Perubahan fisik pada anak perempuan saat memasuki masa pubertas menurut ilmu biologi antara lain adalah ....",
+                options: [
+                    "Pinggul mulai membesar dan kulit lebih halus",
+                    "Tumbuh kumis dan janggut yang lebat",
+                    "Dada menjadi bidang dan berotot besar",
+                    "Tumbuh jakun yang menonjol di leher"
+                ],
+                correctIndex: 0,
+                hint: "Perubahan ini dipengaruhi oleh hormon estrogen dan progesteron pada tubuh perempuan.",
+                explanation: "Menurut biologi, hormon estrogen dan progesteron pada perempuan membuat pinggul membesar, payudara mulai tumbuh, dan kulit menjadi lebih halus."
+            },
+            // LEVEL 7 - SEDANG-SULIT (Peran Hormon dalam Biologi)
+            {
+                level: 7,
+                points: 700,
+                category: "Ilmu Biologi • Level 7 (Menengah)",
+                question: "Dalam ilmu biologi, perubahan fisik dan emosi pada masa pubertas terjadi karena tubuh manusia mulai menghasilkan zat pengatur tubuh yang disebut ....",
+                options: [
+                    "Vitamin",
+                    "Kalsium",
+                    "Hormon",
+                    "Karbohidrat"
+                ],
+                correctIndex: 2,
+                hint: "Zat alami di dalam tubuh ini contohnya adalah testosteron (laki-laki) dan estrogen (perempuan).",
+                explanation: "Pertumbuhan dan perubahan tubuh saat masa pubertas diatur oleh hormon reproduksi, yaitu hormon testosteron pada laki-laki dan hormon estrogen pada perempuan."
+            },
+            // LEVEL 8 - SULIT (Istilah Mukallaf & Kewajiban Syariat)
+            {
+                level: 8,
+                points: 800,
+                category: "Ilmu Fiqih • Level 8 (Sulit)",
+                question: "Anak yang sudah baligh dan berakal sehat disebut 'Mukallaf'. Artinya, mulai saat itu ia wajib melaksanakan aturan agama seperti ....",
+                options: [
+                    "Shalat fardu 5 waktu, puasa Ramadhan, dan menutup aurat",
+                    "Bekerja mencari nafkah untuk seluruh keluarga",
+                    "Pergi haji ke Makkah setiap tahun sekali",
+                    "Boleh meninggalkan shalat jika sedang bermain"
+                ],
+                correctIndex: 0,
+                hint: "Ingat rukun Islam yang wajib dikerjakan setiap hari dan setiap bulan suci Ramadhan.",
+                explanation: "Seorang mukallaf (baligh dan berakal) wajib menjalankan syariat Islam seperti shalat 5 waktu, berpuasa di bulan Ramadhan, menutup aurat, dan menuntut ilmu agama."
+            },
+            // LEVEL 9 - SULIT (Bersuci / Mandi Wajib Setelah Hadas Besar)
+            {
+                level: 9,
+                points: 900,
+                category: "Ilmu Fiqih • Level 9 (Sulit)",
+                question: "Setelah selesai masa haid bagi perempuan atau setelah mimpi basah bagi laki-laki, tubuh berada dalam keadaan hadas besar. Cara menyucikannya sebelum shalat adalah dengan ....",
+                options: [
+                    "Cukup mencuci tangan dan muka saja",
+                    "Melakukan tayamum dengan debu yang bersih",
+                    "Melakukan mandi wajib dengan membasuh seluruh tubuh",
+                    "Berwudhu seperti biasa sebelum tidur"
+                ],
+                correctIndex: 2,
+                hint: "Bersuci ini dilakukan dengan niat menghilangkan hadas besar dan meratakan air ke seluruh badan.",
+                explanation: "Haid dan mimpi basah termasuk hadas besar. Untuk menyucikannya agar sah melaksanakan shalat dan membaca Al-Qur'an, umat Islam wajib melakukan mandi wajib."
+            },
+            // LEVEL 10 - SULIT / HOTS (Penerapan Sikap & Kebersihan Diri)
+            {
+                level: 10,
+                points: 1000,
+                category: "Fiqih & Biologi • Level 10 (Juara HOTS)",
+                question: "Saat memasuki masa pubertas, kelenjar keringat dan minyak di kulit menjadi lebih aktif sehingga mudah muncul jerawat dan bau badan. Sikap terbaik anak Muslim dalam menyambut usia baligh adalah ....",
+                options: [
+                    "Malu keluar rumah dan marah-marah kepada orang tua",
+                    "Rajin menjaga kebersihan badan, mandi teratur, dan bersyukur kepada Allah",
+                    "Menyembunyikan tanda baligh agar tidak disuruh shalat 5 waktu",
+                    "Menganggap perubahan tubuh sebagai hal yang menakutkan"
+                ],
+                correctIndex: 1,
+                hint: "Kebersihan adalah sebagian dari iman, dan usia baligh adalah anugerah kedewasaan dari Allah.",
+                explanation: "Menyambut usia baligh harus dengan rasa syukur, menjaga kebersihan tubuh (mandi teratur, mengganti pakaian bersih), menjaga pergaulan, dan taat beribadah kepada Allah Swt."
+            }
+        ];
+
+        // =========================================================
+        // VARIABEL STATUS PERMAINAN (STATE)
+        // =========================================================
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let timerInterval = null;
+        let timeLeft = 30;
+        let isAnswered = false;
+        let soundEnabled = true;
+        let historyLog = []; // Menyimpan riwayat jawaban untuk halaman akhir
+
+        // Status 3 Bantuan (true = masih tersedia, false = sudah dipakai)
+        let lifelines = {
+            fiftyFifty: true,
+            skip: true,
+            hint: true
+        };
+
+        // =========================================================
+        // SISTEM AUDIO SINTETIS (WEB AUDIO API - OFFLINE READY)
+        // =========================================================
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, startTime = 0, volume = 0.18) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startTime);
+                
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime + startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(audioCtx.currentTime + startTime);
+                osc.stop(audioCtx.currentTime + startTime + duration);
+            } catch (e) {
+                // Abaikan jika browser memblokir autoplay sebelum interaksi pertama
+            }
+        }
+
+        // Efek Suara Spesifik
+        function sfxClick() {
+            playTone(520, 'sine', 0.1, 0, 0.15);
+        }
+
+        function sfxTick(urgent = false) {
+            playTone(urgent ? 880 : 600, 'triangle', 0.06, 0, urgent ? 0.12 : 0.05);
+        }
+
+        function sfxLifeline() {
+            playTone(440, 'sine', 0.12, 0, 0.15);
+            playTone(660, 'sine', 0.15, 0.1, 0.15);
+            playTone(880, 'sine', 0.25, 0.2, 0.15);
+        }
+
+        function sfxCorrect() {
+            // Nada ceria naik (C5 - E5 - G5 - C6)
+            playTone(523.25, 'triangle', 0.15, 0, 0.2);
+            playTone(659.25, 'triangle', 0.15, 0.12, 0.2);
+            playTone(783.99, 'triangle', 0.15, 0.24, 0.2);
+            playTone(1046.50, 'triangle', 0.45, 0.36, 0.22);
+        }
+
+        function sfxWrong() {
+            // Nada lembut turun
+            playTone(330, 'sawtooth', 0.22, 0, 0.12);
+            playTone(261.63, 'sawtooth', 0.45, 0.2, 0.12);
+        }
+
+        function sfxVictory() {
+            // Fanfare kemenangan di layar akhir
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            const times = [0, 0.14, 0.28, 0.42, 0.62, 0.78];
+            const durations = [0.14, 0.14, 0.14, 0.2, 0.15, 0.6];
+            notes.forEach((n, i) => playTone(n, 'triangle', durations[i], times[i], 0.2));
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-lg md:text-xl';
+                label.textContent = 'Suara Aktif';
+                sfxClick();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-lg md:text-xl text-rose-400';
+                label.textContent = 'Suara Mati';
+            }
+        }
+
+        // =========================================================
+        // NAVIGASI HALAMAN & INISIALISASI PERMAINAN
+        // =========================================================
+        function showScreen(screenId) {
+            ['screen-start', 'screen-game', 'screen-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            // Tampilkan tombol Beranda di header hanya saat permainan berlangsung
+            const btnHomeTop = document.getElementById('btn-home-top');
+            if (screenId === 'screen-game') {
+                btnHomeTop.classList.remove('hidden');
+            } else {
+                btnHomeTop.classList.add('hidden');
+            }
+        }
+
+        function startGame() {
+            sfxClick();
+            // Reset semua variabel
+            currentQuestionIndex = 0;
+            score = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            historyLog = [];
+            lifelines = { fiftyFifty: true, skip: true, hint: true };
+
+            // Reset tampilan tombol bantuan
+            document.getElementById('lifeline-5050').disabled = false;
+            document.getElementById('lifeline-skip').disabled = false;
+            document.getElementById('lifeline-hint').disabled = false;
+
+            updateScoreUI();
+            renderLadder();
+            showScreen('screen-game');
+            loadQuestion();
+        }
+
+        function confirmResetToHome() {
+            sfxClick();
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            sfxClick();
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function resetToHome() {
+            clearInterval(timerInterval);
+            document.getElementById('confirm-modal').classList.add('hidden');
+            document.getElementById('feedback-modal').classList.add('hidden');
+            showScreen('screen-start');
+        }
+
+        // =========================================================
+        // RENDER TANGGA POIN (LADDER)
+        // =========================================================
+        function renderLadder() {
+            const ladderList = document.getElementById('ladder-list');
+            ladderList.innerHTML = '';
+
+            // Render dari level 10 (atas) ke level 1 (bawah)
+            for (let i = QUESTIONS_BANK.length - 1; i >= 0; i--) {
+                const q = QUESTIONS_BANK[i];
+                const li = document.createElement('li');
+                
+                const isCurrent = i === currentQuestionIndex;
+                const isPassed = i < currentQuestionIndex;
+                const isMilestone = (q.level === 5 || q.level === 10);
+
+                let baseClass = "flex items-center justify-between px-3.5 py-2 rounded-xl font-bold text-sm sm:text-base transition-all ";
+                
+                if (isCurrent) {
+                    baseClass += "bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 scale-[1.03] shadow-lg border-2 border-white";
+                } else if (isPassed) {
+                    baseClass += "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+                } else if (isMilestone) {
+                    baseClass += "bg-slate-800/90 text-amber-300 border border-amber-400/40";
+                } else {
+                    baseClass += "bg-slate-800/50 text-slate-400";
+                }
+
+                li.className = baseClass;
+                li.innerHTML = `
+                    <span class="flex items-center gap-2">
+                        <span class="w-6 text-center">${isPassed ? '<i class="fa-solid fa-check text-emerald-400"></i>' : q.level}</span>
+                        <span>Tingkat ${q.level}</span>
+                    </span>
+                    <span>${q.points.toLocaleString('id-ID')} Poin</span>
+                `;
+                ladderList.appendChild(li);
+            }
+        }
+
+        function updateScoreUI() {
+            document.getElementById('current-score').textContent = score.toLocaleString('id-ID');
+        }
+
+        // =========================================================
+        // MEMUAT SOAL & TIMER 30 DETIK
+        // =========================================================
+        function loadQuestion() {
+            isAnswered = false;
+            const q = QUESTIONS_BANK[currentQuestionIndex];
+
+            // Animasi perpindahan soal
+            const qContainer = document.getElementById('question-container');
+            const optGrid = document.getElementById('options-grid');
+            qContainer.classList.remove('animate-slide-in');
+            optGrid.classList.remove('animate-slide-in');
+            void qContainer.offsetWidth; // Trigger reflow agar animasi berulang
+            qContainer.classList.add('animate-slide-in');
+            optGrid.classList.add('animate-slide-in');
+
+            // Sembunyikan kotak petunjuk dari soal sebelumnya
+            document.getElementById('hint-box').classList.add('hidden');
+
+            // Perbarui informasi soal
+            document.getElementById('question-badge').textContent = `Soal ${currentQuestionIndex + 1} / ${QUESTIONS_BANK.length}`;
+            document.getElementById('question-category').innerHTML = `<i class="fa-solid fa-book-open mr-1"></i> ${q.category}`;
+            document.getElementById('question-points-tag').textContent = `Hadiah: +${q.points} Poin`;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Isi 4 pilihan jawaban A, B, C, D & reset kelas tombol
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`opt-${i}`);
+                btn.disabled = false;
+                btn.className = "option-btn rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 cursor-pointer";
+                document.getElementById(`opt-text-${i}`).textContent = q.options[i];
+            }
+
+            renderLadder();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 30;
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+
+                if (timeLeft > 0) {
+                    sfxTick(timeLeft <= 10);
+                } else {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerText = document.getElementById('timer-text');
+            const timerBar = document.getElementById('timer-bar');
+            const timerBox = document.getElementById('timer-box');
+            const timerIcon = document.getElementById('timer-icon');
+
+            timerText.textContent = `${timeLeft} dtk`;
+            const percentage = (timeLeft / 30) * 100;
+            timerBar.style.width = `${percentage}%`;
+
+            if (timeLeft <= 10) {
+                timerText.className = "text-rose-400 text-base font-extrabold animate-pulse";
+                timerBar.className = "h-full bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-1000 linear";
+                timerBox.className = "flex items-center gap-3 bg-rose-950/70 px-4 py-2 rounded-2xl border-2 border-rose-400";
+                timerIcon.className = "fa-solid fa-clock text-rose-400 text-2xl animate-bounce";
+            } else {
+                timerText.className = "text-teal-300 text-base font-extrabold";
+                timerBar.className = "h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all duration-1000 linear";
+                timerBox.className = "flex items-center gap-3 bg-slate-800 px-4 py-2 rounded-2xl border-2 border-teal-400/60";
+                timerIcon.className = "fa-solid fa-clock text-teal-300 text-2xl";
+            }
+        }
+
+        // =========================================================
+        // 3 TOMBOL BANTUAN (50:50, LEWATI SOAL, PETUNJUK)
+        // =========================================================
+        function useLifeline5050() {
+            if (!lifelines.fiftyFifty || isAnswered) return;
+            sfxLifeline();
+            lifelines.fiftyFifty = false;
+            document.getElementById('lifeline-5050').disabled = true;
+
+            const q = QUESTIONS_BANK[currentQuestionIndex];
+            const wrongIndices = [0, 1, 2, 3].filter(idx => idx !== q.correctIndex);
+            
+            // Acak pilihan salah dan ambil 2 untuk dihilangkan
+            wrongIndices.sort(() => Math.random() - 0.5);
+            const toEliminate = wrongIndices.slice(0, 2);
+
+            toEliminate.forEach(idx => {
+                const btn = document.getElementById(`opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.add('option-eliminated');
+            });
+        }
+
+        function useLifelineSkip() {
+            if (!lifelines.skip || isAnswered) return;
+            sfxLifeline();
+            lifelines.skip = false;
+            document.getElementById('lifeline-skip').disabled = true;
+            clearInterval(timerInterval);
+
+            const q = QUESTIONS_BANK[currentQuestionIndex];
+            // Catat di riwayat bahwa soal dilewati dengan bantuan
+            historyLog.push({
+                level: q.level,
+                question: q.question,
+                status: 'skipped',
+                correctAnswer: q.options[q.correctIndex]
+            });
+
+            // Langsung pindah ke soal berikutnya tanpa mengurangi skor
+            if (currentQuestionIndex < QUESTIONS_BANK.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showFinalResult();
+            }
+        }
+
+        function useLifelineHint() {
+            if (!lifelines.hint || isAnswered) return;
+            sfxLifeline();
+            lifelines.hint = false;
+            document.getElementById('lifeline-hint').disabled = true;
+
+            const q = QUESTIONS_BANK[currentQuestionIndex];
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('hint-box').classList.remove('hidden');
+        }
+
+        // =========================================================
+        // PROSES JAWABAN & UMPAN BALIK EDUKATIF
+        // =========================================================
+        function selectAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = QUESTIONS_BANK[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const letters = ['A', 'B', 'C', 'D'];
+
+            // Kunci semua tombol pilihan
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`opt-${i}`).disabled = true;
+            }
+
+            // Sorot jawaban benar dengan warna hijau
+            document.getElementById(`opt-${q.correctIndex}`).classList.add('option-correct');
+
+            if (isCorrect) {
+                sfxCorrect();
+                score += q.points;
+                correctCount++;
+                updateScoreUI();
+
+                historyLog.push({
+                    level: q.level,
+                    question: q.question,
+                    status: 'correct',
+                    correctAnswer: `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`
+                });
+
+                showFeedbackModal(
+                    true,
+                    "Masya Allah, Jawabanmu Benar!",
+                    `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`,
+                    q.explanation
+                );
+            } else {
+                sfxWrong();
+                wrongCount++;
+                const wrongBtn = document.getElementById(`opt-${selectedIndex}`);
+                wrongBtn.classList.add('option-wrong', 'animate-shake');
+
+                historyLog.push({
+                    level: q.level,
+                    question: q.question,
+                    status: 'wrong',
+                    correctAnswer: `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`
+                });
+
+                showFeedbackModal(
+                    false,
+                    "Belum Tepat, Ayo Belajar Lagi!",
+                    `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`,
+                    q.explanation
+                );
+            }
+        }
+
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            sfxWrong();
+            wrongCount++;
+
+            const q = QUESTIONS_BANK[currentQuestionIndex];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`opt-${i}`).disabled = true;
+            }
+            document.getElementById(`opt-${q.correctIndex}`).classList.add('option-correct');
+
+            historyLog.push({
+                level: q.level,
+                question: q.question,
+                status: 'timeout',
+                correctAnswer: `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`
+            });
+
+            showFeedbackModal(
+                false,
+                "Waktu 30 Detik Habis!",
+                `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`,
+                q.explanation
+            );
+        }
+
+        function showFeedbackModal(isSuccess, titleText, correctAnswerText, explanationText) {
+            // Sedikit jeda 650ms agar siswa melihat warna tombol hijau/merah terlebih dahulu
+            setTimeout(() => {
+                const modal = document.getElementById('feedback-modal');
+                const card = document.getElementById('feedback-card');
+                const iconWrap = document.getElementById('feedback-icon-wrap');
+                const icon = document.getElementById('feedback-icon');
+                const title = document.getElementById('feedback-title');
+                const btnNextText = document.getElementById('btn-next-text');
+
+                if (isSuccess) {
+                    card.className = "w-full max-w-2xl bg-slate-900 border-4 border-emerald-400 rounded-3xl p-6 sm:p-8 shadow-2xl animate-pop text-center";
+                    iconWrap.className = "w-20 h-20 rounded-full bg-emerald-500/20 border-4 border-emerald-400 text-emerald-300 flex items-center justify-center mx-auto mb-4 text-4xl shadow-lg";
+                    icon.className = "fa-solid fa-circle-check";
+                    title.className = "text-2xl sm:text-3xl font-extrabold text-emerald-300 mb-2";
+                } else {
+                    card.className = "w-full max-w-2xl bg-slate-900 border-4 border-amber-400 rounded-3xl p-6 sm:p-8 shadow-2xl animate-pop text-center";
+                    iconWrap.className = "w-20 h-20 rounded-full bg-amber-500/20 border-4 border-amber-400 text-amber-300 flex items-center justify-center mx-auto mb-4 text-4xl shadow-lg";
+                    icon.className = "fa-solid fa-book-open-reader";
+                    title.className = "text-2xl sm:text-3xl font-extrabold text-amber-300 mb-2";
+                }
+
+                title.textContent = titleText;
+                document.getElementById('feedback-correct-answer-box').textContent = `Jawaban Tepat: ${correctAnswerText}`;
+                document.getElementById('feedback-explanation').textContent = explanationText;
+
+                if (currentQuestionIndex === QUESTIONS_BANK.length - 1) {
+                    btnNextText.textContent = "LIHAT HASIL AKHIR";
+                } else {
+                    btnNextText.textContent = "LANJUT SOAL BERIKUTNYA";
+                }
+
+                modal.classList.remove('hidden');
+            }, 650);
+        }
+
+        function nextQuestion() {
+            sfxClick();
+            document.getElementById('feedback-modal').classList.add('hidden');
+
+            if (currentQuestionIndex < QUESTIONS_BANK.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showFinalResult();
+            }
+        }
+
+        // =========================================================
+        // HALAMAN HASIL AKHIR (RESULT SCREEN)
+        // =========================================================
+        function showFinalResult() {
+            clearInterval(timerInterval);
+            sfxVictory();
+            showScreen('screen-result');
+
+            document.getElementById('final-score').textContent = score.toLocaleString('id-ID');
+            document.getElementById('final-correct').textContent = correctCount;
+            document.getElementById('final-wrong').textContent = wrongCount;
+
+            // Tentukan Bintang & Predikat Berdasarkan Jumlah Benar
+            const starsEl = document.getElementById('result-stars');
+            const badgeEl = document.getElementById('result-badge');
+            const headingEl = document.getElementById('result-heading');
+            const msgEl = document.getElementById('result-message');
+
+            if (correctCount >= 8) {
+                starsEl.innerHTML = '<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>';
+                badgeEl.textContent = "PREDIKAT: JUARA UTAMA PAI (MUMTAZ)";
+                headingEl.textContent = "Luar Biasa, Kamu Juara PAI!";
+                msgEl.textContent = "Alhamdulillah! Pemahamanmu tentang usia baligh menurut ilmu fiqih dan biologi sangat hebat. Terus amalkan ilmu agamamu ya!";
+            } else if (correctCount >= 5) {
+                starsEl.innerHTML = '<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star text-slate-600"></i>';
+                badgeEl.textContent = "PREDIKAT: BINTANG PELAJAR SHALEH";
+                headingEl.textContent = "Bagus Sekali, Terus Semangat!";
+                msgEl.textContent = "Kamu sudah memahami sebagian besar materi usia baligh. Ayo ulangi lagi untuk meraih skor sempurna 1.000 poin!";
+            } else {
+                starsEl.innerHTML = '<i class="fa-solid fa-star"></i><i class="fa-regular fa-star text-slate-600"></i><i class="fa-regular fa-star text-slate-600"></i>';
+                badgeEl.textContent = "PREDIKAT: SEMANGAT BELAJAR";
+                headingEl.textContent = "Terima Kasih Sudah Mencoba!";
+                msgEl.textContent = "Jangan menyerah! Baca kembali penjelasan materi di atas dan ayo mainkan lagi bersama teman-teman di kelas.";
+            }
+
+            // Render Rekap Jawaban
+            const recapList = document.getElementById('result-recap-list');
+            recapList.innerHTML = '';
+
+            historyLog.forEach(item => {
+                let badgeHtml = '';
+                if (item.status === 'correct') {
+                    badgeHtml = '<span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-extrabold border border-emerald-500/40">Benar</span>';
+                } else if (item.status === 'skipped') {
+                    badgeHtml = '<span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-extrabold border border-amber-500/40">Dilewati</span>';
+                } else {
+                    badgeHtml = '<span class="px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-xs font-extrabold border border-rose-500/40">Perlu Belajar</span>';
+                }
+
+                const div = document.createElement('div');
+                div.className = "bg-slate-900/90 border border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+                div.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold text-sky-300">Soal ${item.level}</span>
+                            ${badgeHtml}
+                        </div>
+                        <p class="text-sm text-slate-200 font-medium">${item.question}</p>
+                    </div>
+                    <div class="text-xs sm:text-sm font-bold text-amber-300 sm:text-right shrink-0">
+                        Jawaban: ${item.correctAnswer}
+                    </div>
+                `;
+                recapList.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
